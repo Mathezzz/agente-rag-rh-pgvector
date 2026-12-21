@@ -1,0 +1,16 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  - repo: local
+    hooks:
+      - id: block-env-files
+        name: Bloquear arquivos .env no commit
+        entry: python -c "import sys; bad=[f for f in sys.argv[1:] if f.endswith('.env') or '/.env' in f or f.startswith('.env') and not f.endswith('.example')]; sys.exit(1 if bad else 0)"
+        language: system
+        pass_filenames: true
